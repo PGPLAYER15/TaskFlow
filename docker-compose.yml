@@ -6,7 +6,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "3000:80"
+      - "127.0.0.1:3000:80"
     depends_on:
       - backend
     networks:
@@ -19,16 +19,50 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./backend/trello.db:/app/trello.db
+    depends_on:
+      - postgres
+    secrets:
+      - db_password
+      - db_user
+      - db_name
     environment:
-      - DATABASE_URL=sqlite:///./trello.db
+      DB_HOST: postgres
+      DB_PORT: 5432
+    ports:
+      - "127.0.0.1:8000:8000"
     networks:
       - trello-network
     restart: unless-stopped
 
+  postgres:
+    image: postgres:16-alpine
+    secrets:
+      - db_password
+      - db_user
+      - db_name
+    environment:
+      POSTGRES_USER_FILE: /run/secrets/db_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_DB_FILE: /run/secrets/db_name
+    # Sin ports: solo accesible dentro de trello-network
+    # (Si necesitas túnel SSH a la BD, usa: "127.0.0.1:5435:5432")
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - trello-network
+    restart: unless-stopped
+
+secrets:
+  db_password:
+    environment: "DB_PASSWORD"
+  db_user:
+    environment: "DB_USER"
+  db_name:
+    environment: "DB_NAME"
+
 networks:
   trello-network:
     driver: bridge
+
+volumes:
+  postgres_data:
