@@ -1,8 +1,28 @@
-node_modules
-.git
-.gitignore
-*.md
-.DS_Store
+# Dependencies & Build
+node_modules/
+dist/
+coverage/
+
+# Tests
+src/__tests__/
+src/test/
+
+# Environment & Logs
 .env
 .env.*
-dist
+*.log
+npm-debug.log*
+
+# Git & Docs
+.git/
+.gitignore
+*.md
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+
+# Docker
+Dockerfile
+.dockerignore

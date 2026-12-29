@@ -1,9 +1,32 @@
-venv
-__pycache__
-*.pyc
-.git
+# Python / Virtualenv
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Tests
+.pytest_cache/
+tests/
+pytest.ini
+
+# Databases & Secrets
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+
+# Git & Docs
+.git/
 .gitignore
 *.md
+
+# IDE & OS
+.idea/
+.vscode/
 .DS_Store
-.env
-trello.db
+
+# Docker
+Dockerfile
+.dockerignore
